@@ -5,51 +5,36 @@ module Devise
     class OsmAuthenticatable < DatabaseAuthenticatable
       private
 
+      include SafeReferer
+
       def params
         { :user => request.params.slice(:username, :password) }
       end
 
-      def validate(resource)
-        if resource&.password_expired?
-          # Warden has a method called `fail`, different from the
-          # alias for `raise`. We tell Rubocop or it'll complain.
-          #
-          # rubocop:disable-next Style/SignalException
-          fail(:password_expired)
+      def validate(user)
+        referer = safe_referer(params[:referer])
 
-          # For the same reason as above, Rubocop thinks that this
-          # code is unreachable, which is incorrect.
-          #
-          # rubocop:disable-next Lint/UnreachableCode
+        if user&.password_expired?
+          fail!(:password_expired)
           false
-        else
-          super && check_resource_status!(resource)
-        end
-      end
-
-      def check_resource_status!(resource)
-        if resource.active?
-          true
-        elsif resource.pending?
-          # TODO: session[:pending_user] = user.id
-          # TODO: session.delete(:remember_me)
-          redirect!(
-            Rails.application.routes.url_helpers.url_for(
-              :controller => "confirmations",
-              :action => "confirm",
-              :display_name => resource.display_name,
-              :only_path => true
-              # TODO: :referer => referer
+        elsif super
+          if user.pending?
+            fail!(
+              :code => :unconfirmed,
+              :username => user.display_name,
+              #:referer => referer
             )
-          )
-          false
-        else
-          fail!(
-            :code => :user_suspended,
-            :username => resource.display_name,
-            :referer => params[:referer]
-          )
-          false
+            false
+          elsif user.suspended?
+            fail!(
+              :code => :user_suspended,
+              :username => user.display_name,
+              :referer => referer
+            )
+            false
+          else
+            true
+          end
         end
       end
     end

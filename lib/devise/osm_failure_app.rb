@@ -4,6 +4,8 @@ require "devise/failure_app"
 
 module Devise
   class OsmFailureApp < Devise::FailureApp
+    include SafeReferer
+
     def respond
       case failure_code
       when :unauthenticated
@@ -18,6 +20,13 @@ module Devise
         flash[:error] = { :partial => "sessions/suspended_flash" }
         redirect_to_retry_login
         # TODO: session.delete(:remember_me)
+      when :unconfirmed
+        redirect_to(
+          :controller => "confirmations",
+          :action => "confirm",
+          :display_name => failure_details[:username],
+          :referer => safe_referer(failure_details[:referer]),
+        )
       else
         super
       end
@@ -47,7 +56,7 @@ module Devise
       elsif message.is_a?(Hash) && message.key?(:code)
         message
       elsif message.nil? && action == "unauthenticated"
-        { :referer => warden_options[:attempted_path] }
+        { :referer => safe_referer(warden_options[:attempted_path]) }
       else
         raise "Can't interpret warden_message (details): #{warden_options.inspect}"
       end
@@ -55,7 +64,7 @@ module Devise
 
     def redirect_to_retry_login
       redirect_to new_user_session_url(
-        :referer => failure_details[:referer],
+        :referer => safe_referer(failure_details[:referer]),
         :username => failure_details[:username] || params[:username],
         :remember_me => session[:remember_me]
       )
