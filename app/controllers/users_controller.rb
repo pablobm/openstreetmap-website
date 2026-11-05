@@ -101,8 +101,9 @@ class UsersController < ApplicationController
         referer = welcome_path(welcome_options(params[:referer]))
 
         if @user.status == "active"
-          sign_in(@user)
-          successful_login(@user, referer)
+          @safe_referer = referer
+          sign_in_and_redirect(@user)
+          successful_login(@user)
         else
           session[:pending_user] = @user.id
           UserMailer.with(
@@ -171,8 +172,9 @@ class UsersController < ApplicationController
         elsif user.deleted?
           failed_login(t("sessions.new.auth failure"), user.display_name, referer)
         else
-          sign_in(user)
-          successful_login(user, referer)
+          @safe_referer = referer
+          sign_in_and_redirect(user)
+          successful_login(user)
         end
       else
         email_hmac = UsersController.message_hmac(email) if email_verified && email

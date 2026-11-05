@@ -317,4 +317,29 @@ class ApplicationController < ActionController::Base
       format.any { head :bad_request }
     end
   end
+
+  def after_sign_in_path_for(user)
+    target = @safe_referer || url_for(:controller => :site, :action => :index)
+
+    # The user is logged in, so decide where to send them:
+    #
+    # - If they haven't seen the contributor terms, send them there.
+    # - If they have a block on them, show them that.
+    # - If they were referred to the login, send them back there.
+    # - Otherwise, send them to the home page.
+    if !user.terms_seen
+      account_terms_path(:referer => target)
+    elsif user.blocked_on_view
+      # TODO: :referer => target
+      # redirect_to user.blocked_on_view, :referer => target
+      user.blocked_on_view
+    else
+      target
+    end
+  end
+
+  def after_sign_out_path_for(_user)
+    referer = safe_referer(params[:referer]) if params[:referer]
+    referer || { :controller => "site", :action => "index" }
+  end
 end
