@@ -2,6 +2,7 @@
 
 class ApplicationController < ActionController::Base
   include SessionPersistence
+  include SafeReferer
 
   protect_from_forgery :with => :exception
 
@@ -315,26 +316,5 @@ class ApplicationController < ActionController::Base
       format.html { render "errors/bad_request", :layout => "error", :status => :bad_request }
       format.any { head :bad_request }
     end
-  end
-
-  # clean any referer parameter
-  def safe_referer(referer)
-    begin
-      referer = URI.parse(referer)
-
-      if %w[http https].include?(referer.scheme)
-        referer.scheme = nil
-        referer.host = nil
-        referer.port = nil
-      elsif referer.scheme || referer.host || referer.port
-        referer = nil
-      end
-
-      referer = nil if referer&.path&.first != "/" || referer&.path&.start_with?("//")
-    rescue URI::InvalidURIError
-      referer = nil
-    end
-
-    referer&.to_s
   end
 end
