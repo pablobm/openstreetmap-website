@@ -21,11 +21,13 @@
       <%= tag.label "Select all notifications in this page", :for => "select_page", :class => "visually-hidden" %>
     </div>
     <div class="col-11">
-      <%= button_tag t(".mark_selected_read"), :class => "btn btn-primary mb-1", :form => :notifications_form %>
-      <%= button_tag t(".mark_selected_unread"), :class => "btn btn-secondary mb-1", :form => :notifications_form, :name => :_method, :value => "delete" %>
+    <%= form_with :url => notifications_reads_path, :id => :mark_read_form, :class => "d-inline-block" do |form| %>
+        <%= button_tag t(".mark_selected_read"), :class => "btn btn-primary mb-1" %>
+      <% end %>
+      <%= form_with :url => notifications_reads_path, :method => :delete, :id => :mark_unread_form, :class => "d-inline-block" do |form| %>
+        <%= button_tag t(".mark_selected_unread"), :class => "btn btn-secondary mb-1" %>
+      <% end %>
     </div>
   </div>
-  <%= form_with :url => notifications_reads_path, :id => :notifications_form do |form| %>
-    <%= render "page", :notifications => @notifications, :params => @params %>
-  <% end %>
+  <%= render "page", :notifications => @notifications, :params => @params %>
 <% end %>
