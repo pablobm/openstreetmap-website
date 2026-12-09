@@ -31,11 +31,7 @@ class SessionsController < Devise::SessionsController
     session[:remember_me] = params[:remember_me] == "yes"
     sign_out(:user)
     super do |user|
-      session[:fingerprint] = user.fingerprint
-      session_expires_after 28.days if session[:remember_me]
-
-      cookies.delete :_osm_anonymous_notes_count
-      session.delete(:remember_me)
+      successful_login(user)
     end
   end
 
@@ -49,9 +45,6 @@ class SessionsController < Devise::SessionsController
 
       # TODO: do we need this?
       session_expires_automatically
-
-      # TODO: what this here for?
-      safe_referer(params[:referer]) if params[:referer]
     end
   end
 end
