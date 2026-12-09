@@ -2,6 +2,8 @@
 
 module SafeReferer
   def safe_referer(referer)
+    return nil if referer.blank?
+
     begin
       referer = URI.parse(referer)
 

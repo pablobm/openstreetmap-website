@@ -31,7 +31,6 @@ class SessionsController < Devise::SessionsController
     session[:remember_me] = params[:remember_me] == "yes"
     sign_out(:user)
     super do |user|
-      @safe_referer = safe_referer(params[:referer]) if params[:referer]
       session[:fingerprint] = user.fingerprint
       session_expires_after 28.days if session[:remember_me]
 
@@ -51,6 +50,7 @@ class SessionsController < Devise::SessionsController
       # TODO: do we need this?
       session_expires_automatically
 
+      # TODO: what this here for?
       safe_referer(params[:referer]) if params[:referer]
     end
   end

@@ -101,7 +101,6 @@ class UsersController < ApplicationController
         referer = welcome_path(welcome_options(params[:referer]))
 
         if @user.status == "active"
-          @safe_referer = referer
           sign_in_and_redirect(@user)
           successful_login(@user)
         else
@@ -172,7 +171,6 @@ class UsersController < ApplicationController
         elsif user.deleted?
           failed_login(t("sessions.new.auth failure"), user.display_name, referer)
         else
-          @safe_referer = referer
           sign_in_and_redirect(user)
           successful_login(user)
         end
@@ -292,5 +290,12 @@ class UsersController < ApplicationController
     parsed_response = JSON.parse(response.body)
 
     parsed_response["success"]
+  end
+
+  def after_sign_in_referer
+    omniauth_referer = request.env.dig("omniauth.params", "referer")
+    return omniauth_referer if omniauth_referer
+
+    welcome_path(welcome_options(params[:referer]))
   end
 end
