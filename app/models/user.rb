@@ -53,6 +53,10 @@
 class User < ApplicationRecord
   include AASM
 
+  devise(
+    :osm_authenticatable
+  )
+
   has_many :traces, -> { where(:visible => true) }
   has_many :diary_entries, -> { order(:created_at => :desc) }, :inverse_of => :user
   has_many :diary_comments, -> { order(:created_at => :desc) }, :inverse_of => :user
@@ -79,7 +83,6 @@ class User < ApplicationRecord
 
   has_many :blocks, :class_name => "UserBlock"
   has_many :blocks_created, :class_name => "UserBlock", :foreign_key => :creator_id, :inverse_of => :creator
-  has_many :blocks_revoked, :class_name => "UserBlock", :foreign_key => :revoker_id, :inverse_of => :revoker
 
   has_many :mutes, -> { order(:created_at => :desc) }, :class_name => "UserMute", :foreign_key => :owner_id, :inverse_of => :owner
   has_many :muted_users, :through => :mutes, :source => :subject
@@ -91,7 +94,7 @@ class User < ApplicationRecord
 
   has_many :reports
 
-  has_many :notifications, :as => :recipient, :class_name => "Noticed::Notification"
+  has_many :web_notifications, -> { where(:type => ApplicationNotifier.web_notification_types) }, :as => :recipient, :class_name => "Noticed::Notification"
 
   has_many :social_links
   accepts_nested_attributes_for :social_links, :allow_destroy => true
@@ -99,6 +102,10 @@ class User < ApplicationRecord
   scope :visible, -> { where(:status => %w[pending active confirmed]) }
   scope :active, -> { where(:status => %w[active confirmed]) }
   scope :identifiable, -> { where(:data_public => true) }
+
+  # Types which a) have trusted libvips loaders and also b) can be shown in browsers and email clients,
+  # either directly or because their variants are converted to PNG
+  AVATAR_CONTENT_TYPES = %w[image/png image/jpeg image/gif image/webp image/tiff image/heic image/heif image/avif].freeze
 
   has_one_attached :avatar, :service => Settings.avatar_storage
 
@@ -111,12 +118,12 @@ class User < ApplicationRecord
                            :whitespace => { :leading => false, :trailing => false },
                            :width => { :minimum => 3 }
   validate :display_name_cannot_be_user_id_with_other_id, :if => proc { |u| u.display_name_changed? }
-  validates :email, :presence => true, :characters => { :email_safe => true }
+  validates :email, :presence => true, :characters => true
   validates :email, :if => proc { |u| u.email_changed? },
                     :uniqueness => { :case_sensitive => false }
   validates :email, :if => proc { |u| u.email_changed? },
                     :whitespace => { :leading => false, :trailing => false }
-  validates :new_email, :characters => { :email_safe => true }
+  validates :new_email, :characters => true
   validates :pass_crypt, :confirmation => true, :length => 8..255
   validates :home_lat, :allow_nil => true, :numericality => true, :inclusion => { :in => -90..90 }
   validates :home_lon, :allow_nil => true, :numericality => true, :inclusion => { :in => -180..180 }
@@ -124,17 +131,21 @@ class User < ApplicationRecord
   validates :preferred_editor, :inclusion => Editors::ALL_EDITORS, :allow_nil => true
   validates :auth_uid, :unless => proc { |u| u.auth_provider.nil? },
                        :uniqueness => { :scope => :auth_provider }
-  validates :avatar, :image => { :if => proc { |u| u.attachment_changes["avatar"] } },
-                     :processable_file => true
+  validates :avatar, :if => proc { |u| u.attachment_changes["avatar"] },
+                     :attached => true,
+                     :content_type => { :in => AVATAR_CONTENT_TYPES },
+                     :size => { :less_than_or_equal_to => proc { Settings.max_avatar_size } }
+  validates :avatar, :processable_file => true
   validates :description, :length => 0..65536
 
-  validates_email_format_of :email, :if => proc { |u| u.email_changed? }
-  validates_email_format_of :new_email, :allow_blank => true, :if => proc { |u| u.new_email_changed? }
+  validates :email, :deliverable_email => true, :if => proc { |u| u.email_changed? }
+  validates :new_email, :deliverable_email => true, :allow_blank => true, :if => proc { |u| u.new_email_changed? }
 
   alias_attribute :created_at, :creation_time
 
   before_save :encrypt_password
   before_save :update_tile
+  before_save :normalise_avatar
   after_save :spam_check
 
   generates_token_for :new_user, :expires_in => 1.week do
@@ -159,11 +170,13 @@ class User < ApplicationRecord
     display_name
   end
 
-  def self.lookup(username)
-    user = find_by("email = ? OR display_name = ?", username.strip, username)
+  def self.find_for_database_authentication(warden_conditions)
+    username = warden_conditions[:username].strip
+
+    user = find_by("email = ? OR display_name = ?", username, username)
 
     if user.nil?
-      users = where("LOWER(email) = LOWER(?) OR LOWER(NORMALIZE(display_name, NFKC)) = LOWER(NORMALIZE(?, NFKC))", username.strip, username)
+      users = where("LOWER(email) = LOWER(?) OR LOWER(NORMALIZE(display_name, NFKC)) = LOWER(NORMALIZE(?, NFKC))", username, username)
 
       user = users.first if users.one?
     end
@@ -175,7 +188,7 @@ class User < ApplicationRecord
     !PasswordHash.valid?(pass_crypt, pass_salt)
   end
 
-  def password_matches?(password)
+  def valid_password?(password)
     if PasswordHash.check(pass_crypt, pass_salt, password)
       if PasswordHash.upgrade?(pass_crypt, pass_salt)
         self.pass_crypt, self.pass_salt = PasswordHash.create(password)
@@ -528,5 +541,23 @@ class User < ApplicationRecord
 
   def update_tile
     self.home_tile = QuadTile.tile_for_point(home_lat, home_lon) if home_location?
+  end
+
+  # Replace a newly uploaded avatar with a normalised copy, before it is stored.
+  def normalise_avatar
+    change = attachment_changes["avatar"]
+    return if change.nil? || change.is_a?(ActiveStorage::Attached::Changes::DeleteOne)
+    raise ArgumentError, "Unsupported avatar change: #{change.class}" unless change.is_a?(ActiveStorage::Attached::Changes::CreateOne)
+
+    source = case change.attachable
+             when ActionDispatch::Http::UploadedFile then change.attachable
+             when Hash then change.attachable.fetch(:io)
+             else raise ArgumentError, "Unsupported avatar attachable: #{change.attachable.class}"
+             end
+
+    self.avatar = AvatarNormaliser.normalise(source, change.blob.content_type)
+  rescue Vips::Error
+    errors.add(:avatar, :file_not_processable)
+    throw :abort
   end
 end

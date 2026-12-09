@@ -71,7 +71,9 @@ class ChangesetsController < ApplicationController
 
       @changesets = get_page_items(changesets, :includes => [:user, :changeset_tags, :comments])
 
-      render :action => :index, :layout => false
+      respond_to do |format|
+        format.any(:html, :atom) { render :action => :index, :layout => false }
+      end
     end
   end
 
@@ -108,7 +110,9 @@ class ChangesetsController < ApplicationController
         @next_by_user = changesets.where("id > ?", @changeset.id).reorder(:id => :asc).first
         @prev_by_user = changesets.where(:id => ...@changeset.id).reorder(:id => :desc).first
       end
-      render :layout => map_layout
+      respond_to do |format|
+        format.html { render :layout => map_layout }
+      end
     end
   rescue ActiveRecord::RecordNotFound
     render :template => "browse/not_found", :status => :not_found, :layout => map_layout
@@ -166,6 +170,7 @@ class ChangesetsController < ApplicationController
                        .order(:node_id, :version)
                        .offset(ELEMENTS_PER_PAGE * (@current_node_page - 1))
                        .limit(ELEMENTS_PER_PAGE)
+                       .preload(:old_tags)
   end
 
   def load_ways
@@ -175,6 +180,7 @@ class ChangesetsController < ApplicationController
                       .order(:way_id, :version)
                       .offset(ELEMENTS_PER_PAGE * (@current_way_page - 1))
                       .limit(ELEMENTS_PER_PAGE)
+                      .preload(:old_tags)
   end
 
   def load_relations
@@ -184,6 +190,7 @@ class ChangesetsController < ApplicationController
                            .order(:relation_id, :version)
                            .offset(ELEMENTS_PER_PAGE * (@current_relation_page - 1))
                            .limit(ELEMENTS_PER_PAGE)
+                           .preload(:old_tags)
   end
 
   helper_method def element_pages_count(elements_count)

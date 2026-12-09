@@ -160,9 +160,9 @@ pt-PT:
         scopes: Permissões
       friend:
         user: Utilizador
-        friend: Amigo
+        friend: Amigo(a)
       trace:
-        user: Utilizador
+        user: Utilizador(a)
         visible: Visível
         name: Nome do ficheiro
         size: Tamanho
@@ -201,7 +201,7 @@ pt-PT:
         company: Empresa
         home_lat: Latitude
         home_lon: Longitude
-        home_location_name: Nome da Tua Localização
+        home_location_name: Nome da tua localização
         languages: Idiomas preferidos
         preferred_editor: Editor preferido
         pass_crypt: Palavra-passe
@@ -341,7 +341,7 @@ pt-PT:
           área [(%{min_lat}|%{min_lon}) -- (%{max_lat}|%{max_lon})]
         description_item: Um feed RSS para a nota %{id} reportada
         opened: nova nota (perto de %{place})
-        commented: Novo comentário (perto de %{place})
+        commented: novo comentário (perto de %{place})
         closed: nota encerrada (perto de %{place})
         reopened: nota reativada (perto de %{place})
       entry:
@@ -350,7 +350,7 @@ pt-PT:
   accounts:
     show:
       title: Editar conta
-      my_account: A minha conta
+      my_account: A Minha Conta
       current email address: E-mail atual
       external auth: Autenticação externa
       contributor_terms:
@@ -363,10 +363,10 @@ pt-PT:
           ao domínio público.
         review: Rever os Termos
         review_and_accept: Rever e aceitar os Termos
-        consider_pd: Considerar o domínio público
+        consider_pd: Considerar o Domínio Público
       terms_of_use:
         heading: Termos de Utilização
-        agreed: Aceitou os 'Termos de Utilização' em %{date}.
+        agreed: Aceitaste os Termos de Utilização em %{date}.
         not_agreed: Ainda não aceitaste os Termos de Utilização.
         review: Rever os Termos
         review_and_accept: Rever e aceitar os Termos
@@ -411,14 +411,19 @@ pt-PT:
           serão mantidas.
         retain_traces: Se existirem, as rotas que enviaste serão mantidas.
         retain_diary_entries: Se existirem, os teus tópicos e comentários no diário
-          serão mantidos.
+          serão mantidos, mas não ficarão visíveis.
         retain_notes: Se existirem, as tuas notas e comentários a notas no mapa serão
           mantidas, mas não ficarão visíveis.
         retain_changeset_discussions: Se existirem, as tuas discussões nos conjuntos
           de edições serão mantidas.
         retain_email: O teu endereço eletrónico será mantido.
+        details_change_html: Usa a página %{settings_link} para mudar o teu nome público
+          ou o endereço de correio eletrónico; ou para vincular a tua conta a um início
+          de sessão de terceiros. Não tens de eliminar nem voltar a criar a tua conta
+          para alterar esta configuração.
+        settings_page: Definições de Conta
         recent_editing_html: Como fizeste edições no mapa recentemente, a tua conta
-          não pode ser excluída imediatamente. A exclusão só será possível em %{time}.
+          não pode ser apagada imediatamente. Só poderá ser apagada em %{time}.
         confirm_delete: Tens a certeza?
         cancel: Cancelar
     terms:
@@ -481,7 +486,7 @@ pt-PT:
     deleted_ago_by_html: Eliminado %{time_ago} por %{user}
     edited_ago_by_html: Editado %{time_ago} por %{user}
     version: Versão
-    redacted_version: Versão reduzida
+    redacted_version: Versão censurada
     in_changeset: Conjunto de alterações
     anonymous: anónimo
     no_comment: (sem comentário)
@@ -775,6 +780,8 @@ pt-PT:
       point_to_preferences_html: Podes ajustar o método de receção das notificações
         na %{link}.
       link_text: secção de preferências
+      mark_selected_read: Marca selecionadas como lidas
+      mark_selected_unread: Marcar selecionadas como não lidas
     changeset_comment:
       headline: Comentário ao conjunto de alterações
       description_with_summary_html: O utilizador %{commenter_name_with_link} deixou
@@ -1252,7 +1259,7 @@ pt-PT:
           motorway_link: Ligação a autoestrada
           passing_place: Lugar de passagem
           path: Trilho
-          pedestrian: Passeio
+          pedestrian: Rua Pedonal
           platform: Plataforma
           primary: Estrada primária
           primary_link: Estrada primária
@@ -2059,6 +2066,7 @@ pt-PT:
         ta: Tamil
         te: Telugu
         kn: Canarim
+        ml: Malabar
         th: Tailandês
         my: Birmanês
         shn: Shan
@@ -2442,7 +2450,7 @@ pt-PT:
         save: Atualizar preferências
     notification_preferences:
       show:
-        title: Preferências de notificação
+        title: Preferências de Notificação
         changeset_comment: Comentários ao conjunto de alterações
         diary_comment: Comentários ao diário
         direct_message: Mensagens diretas
@@ -2476,7 +2484,7 @@ pt-PT:
         failure: Não foi possível atualizar a descrição do perfil.
     links:
       show:
-        title: Editar perfil
+        title: Editar Perfil
         save: Atualizar perfil
         cancel: Cancelar
         social_links:
@@ -2499,8 +2507,8 @@ pt-PT:
         keep image: Manter a imagem atual
         delete image: Remover a imagem atual
         replace image: Substituir a imagem atual
-        image size hint: (as imagens quadradas com, pelo menos, 100x100 píxeis funcionam
-          melhor)
+        image upload hint: (PNG, JPEG, GIF, WebP, TIFF, HEIC ou AVIF até %{max_size};
+          imagens quadradas com pelo menos 100x100 funcionam melhor)
       update:
         success: Imagem de perfil atualizada.
         failure: Não foi possível atualizar a imagem de perfil.
@@ -2527,10 +2535,10 @@ pt-PT:
         failure: Não foi possível atualizar a localização.
     heatmaps:
       show:
-        title: Configurar calendário de contributos
+        title: Configurar Calendário de Contributos
         show_contribution_calendar_in_public: Mostrar o calendário de contributos
           na página de perfil
-        save: Atualizar configuração do calendário de contributos
+        save: Atualizar
         cancel: Cancelar
       update:
         success: Calendário de contributos atualizado.
@@ -3144,7 +3152,7 @@ pt-PT:
       custom_dimensions: Definir dimensões
       image_dimensions_html: A imagem mostrará a camada %{layer} com %{width} x %{height}
       download: Transferir
-      downloading: A descarregar...
+      downloading: A transferir...
   webgl_error_panes:
     show:
       compact_message: Este mapa requer WebGL.
@@ -3243,8 +3251,8 @@ pt-PT:
       wiki_page: página wiki
       wiki_page_url: https://wiki.openstreetmap.org/wiki/Pt:Beginners_Guide_1.2
       upload_trace: Enviar rota GPS
-      all_traces: Todas as Rotas
-      my_traces: As Minhas Rotas
+      all_traces: Todas as rotas
+      my_traces: As minhas rotas
       traces_from_html: Rotas Públicas de %{user}
       remove_tag_filter: Eliminar filtro de etiqueta
       legacy_traces: As minhas rotas antigas
@@ -3393,8 +3401,8 @@ pt-PT:
         oldest: Comentários mais antigos
         newest: Comentários Mais Recentes
       diary_entries:
-        older: Entradas Antigas
-        newer: Publicações mais recentes
+        older: Mais antigas
+        newer: Mais recentes
         oldest: Publicações mais antigas
         newest: Publicações mais recentes
       notifications:
@@ -3408,7 +3416,7 @@ pt-PT:
         oldest: Problemas mais antigos
         newest: Problemas Mais Recentes
       traces:
-        older: Rotas Mais Antigas
+        older: Rotas mais antigas
         newer: Rotas GPS mais recentes
         oldest: Rotas mais antigas
         newest: Rotas mais recentes
@@ -3445,7 +3453,7 @@ pt-PT:
       moderator: Esta permissão é para ações disponíveis apenas para moderadores
   oauth2_applications:
     index:
-      title: As minhas aplicações de cliente
+      title: As Minhas Aplicações de Cliente
       no_applications_html: Tens uma aplicação que queiras registar para ser utilizada
         usando o padrão %{oauth2}? Tens de registar a aplicação antes de poderes fazer
         solicitações OAuth a este serviço.
@@ -3485,7 +3493,7 @@ pt-PT:
       title: Código de autorização
   oauth2_authorized_applications:
     index:
-      title: As minhas aplicações autorizadas
+      title: As Minhas Aplicações Autorizadas
       application: Aplicação
       permissions: Permissões
       last_authorized: Última autorização
@@ -4132,6 +4140,10 @@ pt-PT:
       id_not_configured:
         title: O editor iD não foi configurado
         body: Consulta CONFIGURE.md para obteres mais informações
+    traces:
+      tagstring:
+        comma_delimited: 'separado por vírgulas:'
+        space_delimited: 'separado por espaços:'
   redactions:
     edit:
       heading: Editar supressão
@@ -4212,7 +4224,7 @@ pt-PT:
       start: Início
       end: Fim
       status: Estado
-    row:
+    moderation_zone:
       edit: Editar
     new:
       title: Nova Zona de Moderação
@@ -4240,4 +4252,7 @@ pt-PT:
       expiration: Validade
       relative_expiration: Por um período de tempo
       absolute_expiration: Até uma data e hora específicas
+      period:
+        options:
+          revoke: Revogar zona de moderação
 ...

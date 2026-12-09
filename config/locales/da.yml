@@ -166,6 +166,7 @@ da:
         reason: Begrundelse
         zone: Zone
         period: Periode
+        ends_at: Udløbsdato og -tidspunkt
       message:
         sender: Afsender
         title: Emne
@@ -195,6 +196,10 @@ da:
         pass_crypt_confirmation: Bekræft adgangskode
     help:
       acl:
+        address: En IP-adresse eller et CIDR-netværk, f.eks. 192.0.2.0/24
+        domain: Et e-maildomæne; underdomæner matches også
+        mx: Værtsnavnet på en MX-server for e-mail-domænet
+        k: 'En af: no_account_creation, allow_account_creation, no_note_comment, no_trace_download'
         v: Valgfri bemærkning, f.eks. årsagen til denne tilføjelse
       doorkeeper/application:
         confidential: Applikation vil blive anvendt hvor klient-hemmeligheden kan
@@ -397,6 +402,11 @@ da:
         retain_changeset_discussions: Hvis du har bidraget til diskussioner vedrørende
           rettesæt, vil disse blive gemt.
         retain_email: Din email-adresse vil blive gemt.
+        details_change_html: Brug siden %{settings_link} til at ændre dit visningsnavn
+          eller din e-mailadresse, eller til at knytte din konto til et tredjepartslogin.
+          Du behøver ikke at slette og oprette din konto på ny for at ændre disse
+          indstillinger.
+        settings_page: Kontoindstillinger
         recent_editing_html: Da du har redigeret for nylig, kan din konto i øjeblikket
           ikke slettes. Sletning vil være muligt om %{time}.
         confirm_delete: Er du sikker?
@@ -749,6 +759,8 @@ da:
       point_to_preferences_html: Du kan justere, hvordan du modtager notifikationer
         i %{link}.
       link_text: præferencer-sektionen
+      mark_selected_read: Markér valgte som læst
+      mark_selected_unread: Markér valgte som ulæst
     changeset_comment:
       headline: Ændringssæt-kommentar
       description_with_summary_html: Brugeren %{commenter_name_with_link} har efterladt
@@ -1727,7 +1739,7 @@ da:
           derelict_canal: Nedlagt kanal
           ditch: Grøft
           dock: Dok
-          drain: Afløb
+          drain: Grøft
           lock: Sluse
           lock_gate: Sluseport
           mooring: Fortøjning
@@ -2025,6 +2037,7 @@ da:
         ta: Tamil
         te: Telugu
         kn: Kannada
+        ml: Malayalam
         th: Thai
         my: burmesisk
         shn: Shan
@@ -2461,7 +2474,8 @@ da:
         keep image: Behold det nuværende billede
         delete image: Fjern det nuværende billede
         replace image: Erstat det aktuelle billede
-        image size hint: (kvadratiske billeder på mindst 100x100 fungerer bedst)
+        image upload hint: (PNG, JPEG, GIF, WebP, TIFF, HEIC eller AVIF op til %{max_size};
+          kvadratiske billeder på mindst 100x100 fungerer bedst)
       update:
         success: Profilbillede opdateret.
         failure: Kunne ikke opdatere profilbilledet.
@@ -2627,6 +2641,7 @@ da:
           (CC BY-SA 2.0).
         licensing_3_creative_commons_license: Creative Commons Attribution-ShareAlike
           2.0-licens
+        licensing_3_creative_commons_license_url: https://creativecommons.org/licenses/by-sa/2.0/deed.da
         licensing_4_html: Læs mere om brugen af vores data på %{osmf_license_page_link}.
         licensing_4_osmf_license_page: OSMF Licens-siden
         credit_title_html: Kildeangivelse og OpenStreetMap
@@ -3181,10 +3196,12 @@ da:
       my_traces: Mine spor
       traces_from_html: Offentlige GPS-spor fra %{user}
       remove_tag_filter: Fjern tag-filter
+      legacy_traces: Mine gamle spor
     destroy:
       scheduled_for_deletion: Spor planlagt til at blive slettet
     legacy_visibilities:
       edit:
+        title: Mine gamle GPS-spor
         description: Dette er dine spor, der stadig bruger den gamle private eller
           offentlige synlighed. Du kan ændre dem her til sporbare eller identificerbare.
           Planlagte forbedringer af GPS-spor vil kun dække sporbare og identificerbare.
@@ -3310,6 +3327,11 @@ da:
       help: Hjælp
     pagination:
       label: Sidenavigation
+      acls:
+        older: Gamle dgangskontrollister
+        newer: Nyere adgangskontrollister
+        oldest: Ældste adgangskontrollister
+        newest: Nyeste adgangskontrollister
       changeset_comments:
         older: Ældre kommentarer
         newer: Nyere kommentarer
@@ -3902,6 +3924,7 @@ da:
         transport_map: Transportkort
         tracestracktop_topo: Tracestrack Topo
         hot: Humanitær
+        shortbread: Shortbread
       layers:
         header: Kortlag
         notes: Kortbemærkninger
@@ -4054,6 +4077,10 @@ da:
       id_not_configured:
         title: iD er ikke blevet konfigureret
         body: Se CONFIGURE.md for yderligere oplysninger
+    traces:
+      tagstring:
+        comma_delimited: 'kommasepareret:'
+        space_delimited: 'separeret med mellemrum:'
   redactions:
     edit:
       heading: Rediger omarbejdelse
@@ -4084,6 +4111,13 @@ da:
       flash: Omarbejdelse slettet.
       error: Der opstod en fejl under sletning af denne omarbejdelse.
   acls:
+    navigation:
+      new_title: Tilføj en ny adgangskontrolliste
+      new: By adgangskontrolliste
+      actions: Adgangskontrollistehandlinger
+    index:
+      title: Adgangskontrollister
+      empty: Ingen adgangskontrollister at vise.
     page:
       address: Adresse
       domain: Domæne
@@ -4097,6 +4131,16 @@ da:
       confirm: Er du sikker?
     form:
       cancel: Annuller
+    new:
+      title: Ny adgangskontrolliste
+    create:
+      success: Adgangskontrolliste oprettet.
+    edit:
+      title: Redigerer adgangskontrolliste
+    update:
+      success: Adgangskontrolliste opdateret.
+    destroy:
+      success: Adgangskontrolliste slettet.
   validations:
     leading_whitespace: har indledende blanktegn
     trailing_whitespace: har afsluttende blanktegn
@@ -4117,7 +4161,7 @@ da:
       start: Start
       end: Slut
       status: Status
-    row:
+    moderation_zone:
       edit: Rediger
     new:
       title: Ny moderationszone
@@ -4141,4 +4185,11 @@ da:
         ended: ophørt
         active: aktiv
         revoked_html: ophævet af %{name}
+    form:
+      expiration: Udløb
+      relative_expiration: I en periode
+      absolute_expiration: Indtil en bestemt dato og tidspunkt
+      period:
+        options:
+          revoke: Tilbagekald modereringszone
 ...

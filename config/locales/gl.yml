@@ -388,6 +388,11 @@ gl:
         retain_changeset_discussions: Conservaremos os teus conxuntos de modificacións,
           se os hai.
         retain_email: Conservaremos o teu enderezo de correo electrónico.
+        details_change_html: Usa a páxina %{settings_link} para cambiar o teu nome
+          para mostrar ou o enderezo de correo electrónico; ou ben para vencellar
+          a túa conta a un inicio de sesión de terceiros. Non tes que eliminar nin
+          recrear a túa conta para cambiar esta configuración.
+        settings_page: Axustes da conta
         recent_editing_html: Como editaches hai pouco, a túa conta non se pode eliminar
           nestes intres. A eliminación será posible en %{time}.
         confirm_delete: Queres continuar?
@@ -741,6 +746,8 @@ gl:
       no_notifications: Non tes notificacións neste momento
       point_to_preferences_html: Podes axustar como recibes as notificacións %{link}.
       link_text: na sección de preferencias
+      mark_selected_read: Marcar as seleccionadas como lidas
+      mark_selected_unread: Marcar as seleccionadas como non lidas
     changeset_comment:
       headline: Comentario do conxunto de cambios
       description_with_summary_html: O usuario %{commenter_name_with_link} deixou
@@ -2023,6 +2030,7 @@ gl:
         ta: támil
         te: telugu
         kn: kanarés
+        ml: malabar
         th: tailandés
         my: birmano
         shn: shan
@@ -2465,7 +2473,8 @@ gl:
         keep image: Manter a imaxe actual
         delete image: Eliminar a imaxe actual
         replace image: Substituír a imaxe actual
-        image size hint: (as imaxes cadradas de, polo menos, 100x100 funcionan mellor)
+        image upload hint: (PNG, JPEG, GIF, WebP, TIFF, HEIC ou AVIF de ata %{max_size};
+          as imaxes cadradas de polo menos 100x100 funcionan mellor)
       update:
         success: Actualizouse a imaxe do perfil.
         failure: Non se puido actualizar a imaxe do perfil.
@@ -4101,6 +4110,10 @@ gl:
       id_not_configured:
         title: O iD non está configurado
         body: Consulta CONFIGURE.md para obter máis información
+    traces:
+      tagstring:
+        comma_delimited: 'separadas por comas:'
+        space_delimited: 'separadas por espazos:'
   redactions:
     edit:
       heading: Editar a censura
@@ -4181,7 +4194,7 @@ gl:
       start: Inicio
       end: Fin
       status: Estado
-    row:
+    moderation_zone:
       edit: Editar
     new:
       title: Zona de moderación nova

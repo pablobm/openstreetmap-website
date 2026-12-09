@@ -69,6 +69,14 @@ class NotesControllerTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
+  def test_index_unsupported_format
+    user = create(:user)
+
+    get user_notes_path(user, :format => "xml")
+
+    assert_response :not_acceptable
+  end
+
   def test_index_paged
     user = create(:user)
 
@@ -90,7 +98,7 @@ class NotesControllerTest < ActionDispatch::IntegrationTest
 
     %w[-1 0 fred].each do |page|
       get user_notes_path(user, :page => page)
-      assert_redirected_to :controller => :errors, :action => :bad_request
+      assert_response :bad_request
     end
   end
 
@@ -98,7 +106,7 @@ class NotesControllerTest < ActionDispatch::IntegrationTest
     user = create(:user)
 
     get user_notes_path(user, :status => "invalid")
-    assert_redirected_to :controller => :errors, :action => :bad_request
+    assert_response :bad_request
   end
 
   def test_index_user_not_found_language
@@ -149,12 +157,12 @@ class NotesControllerTest < ActionDispatch::IntegrationTest
     end
 
     sidebar_browse_check :note_path, note_with_hidden_comment.id, "notes/show"
-    assert_dom "article:match('id', ?)", /^c\d+$/, :count => 1
+    assert_dom "article > @id", :text => /^c\d+$/, :count => 1
 
     session_for(create(:moderator_user))
 
     sidebar_browse_check :note_path, note_with_hidden_comment.id, "notes/show"
-    assert_dom "article:match('id', ?)", /^c\d+$/, :count => 2
+    assert_dom "article > @id", :text => /^c\d+$/, :count => 2
   end
 
   def test_read_note_hidden_user_comment
@@ -164,12 +172,12 @@ class NotesControllerTest < ActionDispatch::IntegrationTest
     end
 
     sidebar_browse_check :note_path, note_with_hidden_user_comment.id, "notes/show"
-    assert_dom "article:match('id', ?)", /^c\d+$/, :count => 1
+    assert_dom "article > @id", :text => /^c\d+$/, :count => 1
 
     session_for(create(:moderator_user))
 
     sidebar_browse_check :note_path, note_with_hidden_user_comment.id, "notes/show"
-    assert_dom "article:match('id', ?)", /^c\d+$/, :count => 1
+    assert_dom "article > @id", :text => /^c\d+$/, :count => 1
   end
 
   def test_read_note_hidden_opener
@@ -178,7 +186,7 @@ class NotesControllerTest < ActionDispatch::IntegrationTest
     create(:note_comment, :author => hidden_user, :note => note_with_hidden_opener)
 
     sidebar_browse_check :note_path, note_with_hidden_opener.id, "notes/show"
-    assert_dom "article:match('id', ?)", /^c\d+$/, :count => 0
+    assert_dom "article > @id", :text => /^c\d+$/, :count => 0
   end
 
   def test_read_note_suspended_opener_and_comment
@@ -187,7 +195,7 @@ class NotesControllerTest < ActionDispatch::IntegrationTest
     create(:note_comment, :note => note, :event => "commented")
 
     sidebar_browse_check :note_path, note.id, "notes/show"
-    assert_dom "article:match('id', ?)", /^c\d+$/, :count => 1
+    assert_dom "article > @id", :text => /^c\d+$/, :count => 1
   end
 
   def test_read_closed_note
@@ -195,7 +203,7 @@ class NotesControllerTest < ActionDispatch::IntegrationTest
     closed_note = create(:note_with_comments, :closed, :closed_by => user, :comments_count => 2)
 
     sidebar_browse_check :note_path, closed_note.id, "notes/show"
-    assert_dom "article:match('id', ?)", /^c\d+$/, :count => 2
+    assert_dom "article > @id", :text => /^c\d+$/, :count => 2
     assert_dom "div.details", /Resolved by #{user.display_name}/
 
     user.soft_destroy!
@@ -203,7 +211,7 @@ class NotesControllerTest < ActionDispatch::IntegrationTest
     reset!
 
     sidebar_browse_check :note_path, closed_note.id, "notes/show"
-    assert_dom "article:match('id', ?)", /^c\d+$/, :count => 1
+    assert_dom "article > @id", :text => /^c\d+$/, :count => 1
     assert_dom "div.details", /Resolved by deleted/
   end
 

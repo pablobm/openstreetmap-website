@@ -14,9 +14,8 @@ class ApplicationController < ActionController::Base
 
   after_action :close_body
 
-  attr_accessor :current_user, :oauth_token
+  attr_accessor :oauth_token
 
-  helper_method :current_user
   helper_method :oauth_token
 
   def self.allow_thirdparty_images(**options)
@@ -44,15 +43,12 @@ class ApplicationController < ActionController::Base
   end
 
   def authorize_web(skip_terms: false)
-    if session[:user]
-      self.current_user = User.find_by(:id => session[:user], :status => %w[active confirmed suspended])
-
+    if user_signed_in?
       if session[:fingerprint] &&
          session[:fingerprint] != current_user.fingerprint
         reset_session
-        self.current_user = nil
       elsif current_user.status == "suspended"
-        session.delete(:user)
+        sign_out(:user)
         session_expires_automatically
 
         redirect_to :controller => "users", :action => "suspended"
@@ -73,7 +69,6 @@ class ApplicationController < ActionController::Base
   rescue StandardError => e
     logger.info("Exception authorizing user: #{e}")
     reset_session
-    self.current_user = nil
   end
 
   def require_user
@@ -175,9 +170,10 @@ class ApplicationController < ActionController::Base
     response.headers["Error"] = message
 
     if request.headers["X-Error-Format"]&.casecmp?("xml")
+      status_code = Rack::Utils.status_code(status)
       result = OSM::API.new.xml_doc
       result.root.name = "osmError"
-      result.root << (LibXML::XML::Node.new("status") << "#{Rack::Utils.status_code(status)} #{Rack::Utils::HTTP_STATUS_CODES[status]}")
+      result.root << (LibXML::XML::Node.new("status") << "#{status_code} #{Rack::Utils::HTTP_STATUS_CODES[status_code]}")
       result.root << (LibXML::XML::Node.new("message") << message)
 
       render :xml => result.to_s
@@ -300,7 +296,7 @@ class ApplicationController < ActionController::Base
     if current_user
       set_locale
       respond_to do |format|
-        format.html { redirect_to :controller => "/errors", :action => "forbidden" }
+        format.html { render "errors/forbidden", :layout => "error", :status => :forbidden }
         format.any { report_error t("application.permission_denied"), :forbidden }
       end
     elsif request.get?
@@ -314,13 +310,10 @@ class ApplicationController < ActionController::Base
   end
 
   def invalid_parameter(_exception)
-    if request.get?
-      respond_to do |format|
-        format.html { redirect_to :controller => "/errors", :action => "bad_request" }
-        format.any { head :bad_request }
-      end
-    else
-      head :bad_request
+    set_locale
+    respond_to do |format|
+      format.html { render "errors/bad_request", :layout => "error", :status => :bad_request }
+      format.any { head :bad_request }
     end
   end
 
@@ -337,7 +330,7 @@ class ApplicationController < ActionController::Base
         referer = nil
       end
 
-      referer = nil if referer&.path&.first != "/"
+      referer = nil if referer&.path&.first != "/" || referer&.path&.start_with?("//")
     rescue URI::InvalidURIError
       referer = nil
     end

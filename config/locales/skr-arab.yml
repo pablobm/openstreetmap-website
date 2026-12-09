@@ -364,6 +364,7 @@ skr-arab:
         retain_changeset_discussions: تہاݙیاں تبدیلیاں دی ڳالھ مہاڑ، اگر کوئی ہِے،
           او رہ ویسی۔
         retain_email: تہاݙا ای میل ایڈریس رہ ویسی۔
+        settings_page: کھاتہ ترتیباں
         recent_editing_html: جیویں کہ تساں ہݨ ہی تبدیلیاں کیتیاں ہِن، تہاݙا اکاؤنٹ
           ہݨ ختم نہیں کیتا ونڄ سڳدا۔ اکاؤنٹ %{time} دے بعد ختم کیتا ونڄ سڳدا ہے۔
         confirm_delete: بھلا تہاکوں پک ہے؟
@@ -2002,6 +2003,7 @@ skr-arab:
         ta: تامل
         te: تیلگو
         kn: کناڈا
+        ml: ملیالم
         th: تھائی
         my: برمی
         shn: شان
@@ -2447,8 +2449,6 @@ skr-arab:
         keep image: ہݨ آلی تصویر رکھو
         delete image: ہݨ آلی تصویر کوں ہٹاو
         replace image: ہݨ آلی تصویر کوں بدلو
-        image size hint: (چورسی تصویر جیںدی سائیز ڳھٹو ڳھٹ 100x100 ہووے اُو بہترین
-          کَم کریسی)
       update:
         success: پروفائل دی تصویر اپڈیٹ تھی ڳئی ہے.
         failure: پروفائل دی تصویر اپڈیٹ نئیں تھی سڳی.
@@ -4169,7 +4169,7 @@ skr-arab:
       start: شروع
       end: چھیکڑ
       status: حیثیت
-    row:
+    moderation_zone:
       edit: لکھو
     new:
       title: نواں موڈریشن زون

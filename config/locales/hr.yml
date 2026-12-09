@@ -150,6 +150,7 @@ hr:
         reason: Razlog
         zone: Zona (područje)
         period: Razdoblje
+        ends_at: Datum i vrijeme isteka
       message:
         sender: Pošiljatelj
         title: Naslov
@@ -404,6 +405,11 @@ hr:
         retain_changeset_discussions: Vaše rasprave o skupovima promjenama, ako ih
           ima, bit će sačuvane.
         retain_email: Vaša e-mail adresa će biti sačuvana.
+        details_change_html: Koristite stranicu %{settings_link} kako biste promijenili
+          ime za prikaza ili e-mail adresu ili povezali svoj račun sa prijavom treće
+          strane. Ne morate izbrisati i ponovno kreirati svoj račun kako biste promijenili
+          ove postavke.
+        settings_page: Postavke računa
         recent_editing_html: Budući da ste nedavno uređivali, vaš se račun trenutno
           ne može izbrisati. Brisanje će biti moguće za %{time}.
         confirm_delete: Jeste li sigurni?
@@ -755,6 +761,8 @@ hr:
       no_notifications: Trenutno nemate obavijesti
       point_to_preferences_html: Način primanja obavijesti možete prilagoditi u %{link}.
       link_text: odjeljku s postavkama
+      mark_selected_read: Označi odabrano kao pročitano
+      mark_selected_unread: Označi odabrano kao nepročitano
     changeset_comment:
       headline: Komentar o skupu promjena
       description_with_summary_html: Korisnik %{commenter_name_with_link} ostavio
@@ -775,8 +783,8 @@ hr:
     new_follower:
       headline: Novi pratitelj
       description_html: Korisnik %{follower_name_with_link} te je počeo pratiti. Možeš
-        %{link} ako želite.
-      link_text: prati ih natrag
+        %{link} ako želiš.
+      link_text: ih zapratiti nazad
     note_comment:
       headline:
         commented: Komentar bilješke
@@ -2039,6 +2047,7 @@ hr:
         ta: Tamilski
         te: Telugu
         kn: Kannadski
+        ml: malajalamski
         th: Tajski
         my: Burmanski
         shn: Shan
@@ -2479,7 +2488,8 @@ hr:
         keep image: Zadrži trenutnu sliku
         delete image: Ukloni trenutnu sliku
         replace image: Zamijeni trenutnu sliku
-        image size hint: (kvadratne slike od barem 100x100 pixela su najbolje)
+        image upload hint: (PNG, JPEG, GIF, WebP, TIFF, HEIC ili AVIF do %{max_size};
+          najbolje funkcioniraju kvadratne slike veličine barem 100x100)
       update:
         success: Slika profila je ažurirana.
         failure: Nije moguće ažurirati sliku profila.
@@ -4093,6 +4103,10 @@ hr:
       id_not_configured:
         title: iD nije konfiguriran
         body: Za više informacija molim pogledajte CONFIGURE.md
+    traces:
+      tagstring:
+        comma_delimited: odijeljeno zarezom
+        space_delimited: odijeljeno razmakom
   redactions:
     edit:
       heading: Uredite redakciju
@@ -4173,7 +4187,7 @@ hr:
       start: Početak
       end: Kraj
       status: Status
-    row:
+    moderation_zone:
       edit: Uredi
     new:
       title: Nova zona moderiranja
@@ -4197,4 +4211,11 @@ hr:
         ended: završena
         active: aktivna
         revoked_html: opozvao %{name}
+    form:
+      expiration: Protek roka trajanja
+      relative_expiration: U trajanju
+      absolute_expiration: Do određenog datuma i vremena
+      period:
+        options:
+          revoke: Opoziv zone moderiranja
 ...

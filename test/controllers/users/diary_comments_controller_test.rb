@@ -57,15 +57,28 @@ module Users
       assert_response :not_found
     end
 
+    def test_index_multiple_entries
+      user = create(:user)
+      entries = create_list(:diary_entry, 3)
+      entries.each { |entry| create(:diary_comment, :user => user, :diary_entry => entry) }
+
+      get user_diary_comments_path(user)
+      assert_response :success
+      assert_select "table.table-striped tbody tr", :count => 3
+      entries.each do |entry|
+        assert_select "a[href='#{diary_entry_path(entry.user, entry)}']", :text => entry.title
+      end
+    end
+
     def test_index_invalid_paged
       user = create(:user)
 
       %w[-1 fred].each do |id|
         get user_diary_comments_path(user, :before => id)
-        assert_redirected_to :controller => "/errors", :action => :bad_request
+        assert_response :bad_request
 
         get user_diary_comments_path(user, :after => id)
-        assert_redirected_to :controller => "/errors", :action => :bad_request
+        assert_response :bad_request
       end
     end
   end

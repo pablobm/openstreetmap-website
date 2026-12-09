@@ -179,6 +179,7 @@ id:
         reason: Alasan
         zone: Zona
         period: Periode
+        ends_at: Tanggal dan waktu kedaluwarsa
       message:
         sender: Pengirim
         title: Subyek
@@ -389,6 +390,7 @@ id:
           disembunyikan dari publik.
         retain_changeset_discussions: Diskusi perubahan Anda tidak akan dihapus.
         retain_email: Alamat surel Anda akan dipertahankan.
+        settings_page: Setelan Akun
         recent_editing_html: Karena Anda baru saja menyunting, akun Anda saat ini
           tidak dapat dihapus. Penghapusan dapat dilakukan pada %{time}.
         confirm_delete: Apakah Anda yakin?
@@ -723,6 +725,8 @@ id:
       point_to_preferences_html: Anda dapat menyesuaikan cara Anda menerima pemberitahuan
         di %{link}.
       link_text: bagian preferensi
+      mark_selected_read: Tandai pilihan sebagai dibaca
+      mark_selected_unread: Tandai pilihan sebagai belum dibaca
     changeset_comment:
       headline: Komentar set perubahan
       description_with_summary_html: Pengguna %{commenter_name_with_link} meninggalkan
@@ -1997,6 +2001,7 @@ id:
         ta: Tamil
         te: Telugu
         kn: Kannada
+        ml: Malayalam
         th: Thai
         my: Burma
         shn: Shan
@@ -2439,8 +2444,6 @@ id:
         keep image: Gunakan gambar saat ini
         delete image: Hapus gambar saat ini
         replace image: Ganti gambar saat ini
-        image size hint: (kotak gambar yang dapat bekerja terbaik paling tidak berukuran
-          100x100)
       update:
         success: Foto profil diperbarui.
         failure: Gagal memperbarui foto profil.
@@ -3745,7 +3748,7 @@ id:
   notes:
     index:
       title: Catatan dimasukkan atau dikomentari oleh %{user}
-      heading: catatan oleh %{user}
+      heading: Catatan oleh %{user}
       subheading_html: Catatan %{submitted} atau %{commented} oleh %{user}
       subheading_submitted: dimasukkan
       subheading_commented: dikomentari
@@ -4105,7 +4108,7 @@ id:
       start: Mulai
       end: Akhir
       status: Status
-    row:
+    moderation_zone:
       edit: Sunting
     new:
       title: Zona Moderasi baru
@@ -4129,4 +4132,6 @@ id:
         ended: berakhir
         active: aktif
         revoked_html: dicabut oleh %{name}
+    form:
+      expiration: Kedaluwarsa
 ...

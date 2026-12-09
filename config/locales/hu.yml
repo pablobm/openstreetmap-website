@@ -2450,7 +2450,6 @@ hu:
         keep image: Jelenlegi kép megtartása
         delete image: Jelenlegi kép eltávolítása
         replace image: Jelenlegi kép cseréje
-        image size hint: (legalább 100x100 pixel nagyságú négyzetes kép javasolt)
       update:
         success: Profilkép frissítve.
         failure: Nem sikerült frissíteni a profilképet.
@@ -4119,7 +4118,7 @@ hu:
       start: Kezdet
       end: Vég
       status: Állapot
-    row:
+    moderation_zone:
       edit: Szerkesztés
     new:
       title: Új moderált terület

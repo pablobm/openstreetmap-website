@@ -390,6 +390,10 @@ eo:
         retain_changeset_discussions: viaj (eventualaj) komentoj pri ŝanĝaroj estos
           konservitaj;
         retain_email: via retpoŝta adreso estos konservita.
+        details_change_html: Sur la paĝo “%{settings_link}” vi povas ŝanĝi vian montran
+          nomon, retpoŝtan adreson aŭ ligi vian konton kun ekstera servo por ensaluti
+          per ĝi. Vi ne devas forigi kaj rekrei vian konton por ŝanĝi tiujn ĉi agordojn.
+        settings_page: Agordoj pri konto
         recent_editing_html: Ĉar vi lastatempe redaktis, via konto nuntempe ne povas
           esti forigita. Forigo estos ebla en %{time}.
         confirm_delete: Ĉu vi certas?
@@ -745,6 +749,8 @@ eo:
       no_notifications: Vi havas neniun sciigon nuntempe.
       point_to_preferences_html: Vi povas alĝustigi manieron ricevi sciigojn en %{link}.
       link_text: la preferoj
+      mark_selected_read: Marki elektitajn kiel legitajn
+      mark_selected_unread: Marki elektitajn kiel nelegitajn
     changeset_comment:
       headline: Komento pri ŝanĝaro
       description_with_summary_html: La uzanto %{commenter_name_with_link} skribis
@@ -2019,6 +2025,7 @@ eo:
         ta: tamila
         te: telugua
         kn: kanara
+        ml: malajalama
         th: taja
         my: birma
         shn: ŝana
@@ -2440,7 +2447,8 @@ eo:
         keep image: Konservi la aktualan bildon
         delete image: Forigi la aktualan bildon
         replace image: Anstataŭigi la aktualan bildon
-        image size hint: (kvadrataj bildoj kun grando pli ol 100x100 taŭgas)
+        image upload hint: (PNG, JPEG, GIF, WebP, TIFF, HEIC aŭ AVIF maksimume al
+          %{max_size}; kvadrataj bildoj minimume 100×100 plej bone taŭgas)
       update:
         success: Aktualigis profilan bildon.
         failure: Ne povis aktualigi profilan bildon.
@@ -4023,6 +4031,10 @@ eo:
       id_not_configured:
         title: iD ne estas agordita
         body: Legu la dosieron CONFIGURE.md por akiri pliajn informojn
+    traces:
+      tagstring:
+        comma_delimited: 'disigitaj per komoj:'
+        space_delimited: 'disigitaj per spacetoj:'
   redactions:
     edit:
       heading: Redakti korekton
@@ -4103,7 +4115,7 @@ eo:
       start: Komenco
       end: Fino
       status: Stato
-    row:
+    moderation_zone:
       edit: Redakti
     new:
       title: Nova kontrol-zono

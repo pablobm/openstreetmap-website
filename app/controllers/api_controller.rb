@@ -9,6 +9,8 @@ class ApiController < ApplicationController
 
   private
 
+  attr_accessor :current_user
+
   ##
   # Set allowed request formats if no explicit format has been
   # requested via a URL suffix. Allowed formats are taken from
@@ -138,12 +140,6 @@ class ApiController < ApplicationController
     report_error message, :bad_request
   rescue OSM::APIError => e
     report_error e.message, e.status
-  rescue AbstractController::ActionNotFound, CanCan::AccessDenied => e
-    raise
-  rescue StandardError => e
-    logger.info("API threw unexpected #{e.class} exception: #{e.message}")
-    e.backtrace.each { |l| logger.info(l) }
-    report_error "#{e.class}: #{e.message}", :internal_server_error
   end
 
   ##
