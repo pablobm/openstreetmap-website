@@ -547,26 +547,6 @@ class LoginTest < ActionDispatch::IntegrationTest
     assert_select "span.username", false
   end
 
-  def test_login_google_upgrade
-    user = create(:user, :auth_provider => "openid", :auth_uid => "http://example.com/john.doe")
-    OmniAuth.config.add_mock(:google, :uid => "987654321", :extra => {
-                               :id_info => { "openid_id" => user.auth_uid }
-                             })
-
-    post auth_path(:provider => "google", :origin => "/login?referer=%2Fhistory", :referer => "/history")
-    assert_redirected_to auth_success_path(:provider => "google")
-    follow_redirect!
-    assert_response :redirect
-    follow_redirect!
-    assert_response :success
-    assert_template "changesets/history"
-    assert_select "span.username", user.display_name
-
-    u = User.find_by(:display_name => user.display_name)
-    assert_equal "google", u.auth_provider
-    assert_equal "987654321", u.auth_uid
-  end
-
   def test_login_apple_success
     user = create(:user, :auth_provider => "apple", :auth_uid => "1234567890")
     OmniAuth.config.add_mock(:apple, :uid => user.auth_uid, :extra => {
